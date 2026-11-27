@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRATA — Insider Threat Detector</title>
+    <!-- Precision Typography: Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="siem-theme landing-page">
+    <!-- Persistent Top Navigation Bar -->
+    <header class="siem-header">
+        <div class="header-brand-group">
+            <div class="brand-badge">
+                <svg class="brand-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="15" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">STRATA</span>
+                <span class="brand-subtitle">INSIDER THREAT DETECTOR</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Persistent App Navigation Tabs -->
+        <nav class="persistent-nav-tabs">
+            <a href="/" class="nav-tab-link active">
+                <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Overview & Architecture
+            </a>
+            <a href="/soc" class="nav-tab-link">
+                <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Live SOC Console
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="/soc" class="btn btn-primary">
+                <span>Launch Console</span>
+                <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Landing Container -->
+    <main class="landing-main">
+        <!-- Hero Section: Asymmetric 2-Column Split -->
+        <section class="landing-hero">
+            <div class="hero-content-col">
+                <div class="hero-pill">
+                    <span>Dual-engine UEBA · Physical &amp; statistical threat detection</span>
+                </div>
+
+                <h1 class="hero-headline">
+                    Detect credential replay and abnormal exfiltration in enterprise access logs
+                </h1>
+
+                <p class="hero-subtext">
+                    Enterprise breaches frequently leverage valid employee credentials. 
+                    Strata correlates spherical geodesic velocity with zero-variance guarded statistical payload models to pinpoint credential hijacking and data exfiltration in real time.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="/soc?action=demo" class="btn btn-primary hero-btn-lg">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Launch live console</span>
+                        <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="/soc" class="btn btn-secondary hero-btn-lg">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Ingest CSV logs</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instant CSS/SVG Vector Radar Preview -->
+            <div class="hero-preview-col">
+                <div class="vector-radar-card">
+                    <div class="radar-card-header">
+                        <span class="radar-card-title mono">Vector radar telemetry · USR_101</span>
+                        <span class="pill-badge pill-red">Critical anomaly</span>
+                    </div>
+                    <div class="vector-radar-screen">
+                        <svg class="vector-radar-svg" viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="radarGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                                    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+                                </pattern>
+                                <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#ef4444" stop-opacity="1"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#radarGrid)" />
+                            
+                            <!-- Range rings -->
+                            <circle cx="230" cy="110" r="85" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" stroke-dasharray="3 3"/>
+                            <circle cx="230" cy="110" r="45" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1"/>
+
+                            <!-- Arc from SF to London -->
+                            <path d="M 85 145 Q 210 35 365 85" stroke="url(#arcGlow)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            
+                            <!-- Origin: SF -->
+                            <circle cx="85" cy="145" r="4.5" fill="#38bdf8"/>
+                            <circle cx="85" cy="145" r="9" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+                            <text x="50" y="170" fill="#a8a8a8" font-family="'JetBrains Mono', monospace" font-size="10">San Francisco</text>
+
+                            <!-- Destination: London -->
+                            <circle cx="365" cy="85" r="5" fill="#ef4444"/>
+                            <circle cx="365" cy="85" r="10" stroke="#ef4444" stroke-opacity="0.4" stroke-width="1.5"/>
+                            <text x="330" y="110" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">London (Breach)</text>
+                        </svg>
+                        <div class="radar-telemetry-overlay">
+                            <div class="telemetry-stat">
+                                <span class="mono text-muted text-xs">Geodesic velocity:</span>
+                                <span class="mono text-red font-bold text-xs">28,721 km/h</span>
+                            </div>
+                            <div class="telemetry-stat">
+                                <span class="mono text-muted text-xs">Delta:</span>
+                                <span class="mono text-cyan text-xs">8,616 km in 18 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Core Detection Pillars -->
+        <section class="pillars-section">
+            <div class="section-badge-center">Detection methodology</div>
+            <h2 class="section-heading-center">Three pillars of behavioral anomaly detection</h2>
+            <p class="section-sub-center">Strata eliminates false positives by marrying physical geographic constraints with statistical payload distribution profiles.</p>
+
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon-box text-cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                    </div>
+                    <div class="pillar-tag">Physical telemetry</div>
+                    <h3 class="pillar-title">Geodesic velocity radar</h3>
+                    <p class="pillar-desc">
+                        Calculates vectorized Haversine spherical distance ($km$) and velocity ($km/h$) between sequential user access events. Flags concurrent session replays where velocity exceeds supersonic flight bounds (e.g. San Francisco to London in 18 minutes).
+                    </p>
+                    <div class="pillar-spec">
+                        <code>Speed &gt; 800 km/h · &Delta;t &le; 180 min</code>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon-box text-amber">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <div class="pillar-tag">Statistical UEBA</div>
+                    <h3 class="pillar-title">Payload Z-score modeling</h3>
+                    <p class="pillar-desc">
+                        Evaluates network egress sizes against continuous baseline distributions. Incorporates zero-variance guards against uniform payloads and correlates spikes ($Z &gt; 2.0$) with non-business operational hours (03:00 AM) to catch bulk database exports.
+                    </p>
+                    <div class="pillar-spec">
+                        <code>Z = (x - &mu;) / (&sigma; + &epsilon;) · Off-Hours</code>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon-box text-indigo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="pillar-tag">Incident triage</div>
+                    <h3 class="pillar-title">Gemini 2.5 Flash briefing</h3>
+                    <p class="pillar-desc">
+                        Translates multi-dimensional telemetry into actionable 2-sentence executive incident briefings for SOC commanders. Supplies instant containment playbooks (OAuth token revocation, IP perimeter quarantine, host isolation) with 100% resilient offline fallback.
+                    </p>
+                    <div class="pillar-spec">
+                        <code>LLM Reasoning + Offline Deterministic</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attack Scenario Previews -->
+        <section class="scenarios-section">
+            <div class="scenarios-card">
+                <div class="scenarios-header">
+                    <div>
+                        <span class="text-xs text-muted mono">Injected security breach scenarios</span>
+                        <h3 class="text-primary mt-1">Ready-to-test enterprise anomaly presets</h3>
+                    </div>
+                    <a href="/soc?action=demo" class="btn btn-sm btn-secondary">
+                        <span>Load scenario in console</span>
+                        <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="scenarios-grid">
+                    <div class="scenario-item">
+                        <div class="scenario-top">
+                            <span class="pill-badge pill-red">Critical</span>
+                            <span class="mono text-xs text-muted">USR_101</span>
+                        </div>
+                        <div class="scenario-title">Supersonic Flight Breach</div>
+                        <div class="scenario-details">
+                            San Francisco (192.168.10.45) &rarr; London (185.220.101.5)<br>
+                            <span class="mono text-cyan">8,616 km in 18 minutes (~28,721 km/h)</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-item">
+                        <div class="scenario-top">
+                            <span class="pill-badge pill-red">Critical</span>
+                            <span class="mono text-xs text-muted">USR_107</span>
+                        </div>
+                        <div class="scenario-title">Trans-Pacific Token Replay</div>
+                        <div class="scenario-details">
+                            Tokyo (172.16.50.88) &rarr; New York (45.33.32.156)<br>
+                            <span class="mono text-cyan">10,852 km in 22 minutes (~29,596 km/h)</span>
+                        </div>
+                    </div>
+
+                    <div class="scenario-item">
+                        <div class="scenario-top">
+                            <span class="pill-badge pill-amber">High</span>
+                            <span class="mono text-xs text-muted">USR_105</span>
+                        </div>
+                        <div class="scenario-title">Off-Hours Mass Exfiltration</div>
+                        <div class="scenario-details">
+                            Bulk Database Export at 03:15 AM<br>
+                            <span class="mono text-amber">850 MB Payload Spike (Z-Score: +18.5)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <span class="text-xs text-muted mono">STRATA — INSIDER THREAT DETECTOR · FLASK 3.0 + GEMINI 2.5 FLASH</span>
+            <a href="/soc" class="text-xs text-cyan mono" style="display:inline-flex; align-items:center; gap:0.4rem;">
+                <span>Enter Live SOC Console</span>
+                <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </footer>
+</body>
+</html>

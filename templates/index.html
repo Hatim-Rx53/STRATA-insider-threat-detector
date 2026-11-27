@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRATA — Insider Threat Detector</title>
+    <!-- Precision Typography: Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet Dark Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Enterprise Dark SIEM Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="siem-theme">
+    <!-- Top Action Header -->
+    <header class="siem-header">
+        <div class="header-brand-group">
+            <div class="brand-badge">
+                <svg class="brand-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="15" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">STRATA</span>
+                <span class="brand-subtitle">INSIDER THREAT DETECTOR</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">ONLINE</span>
+            </div>
+        </div>
+
+        <!-- Persistent App Navigation Tabs -->
+        <nav class="persistent-nav-tabs">
+            <a href="/" class="nav-tab-link">
+                <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Overview & Architecture
+            </a>
+            <a href="/soc" class="nav-tab-link active">
+                <svg class="nav-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Live SOC Console
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Discrete Engine Settings Trigger -->
+            <div class="settings-dropdown-wrapper">
+                <button id="engineSettingsBtn" class="btn btn-ghost" title="Tune Heuristic Engine Sensitivity">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Engine Settings
+                </button>
+                <!-- Discrete Popover Panel -->
+                <div id="engineSettingsPopover" class="settings-popover">
+                    <div class="popover-header">
+                        <h4>Engine configuration</h4>
+                        <span class="text-xs text-muted">Heuristic Sensitivity</span>
+                    </div>
+                    <div class="popover-body">
+                        <div class="control-row">
+                            <div class="control-label-group">
+                                <label for="zscoreInput">Z-Score Threshold</label>
+                                <span id="zscoreVal" class="mono text-cyan">2.0</span>
+                            </div>
+                            <input type="range" id="zscoreInput" min="1.0" max="4.0" step="0.1" value="2.0">
+                        </div>
+                        <div class="control-row">
+                            <div class="control-label-group">
+                                <label for="speedInput">Velocity Threshold</label>
+                                <span id="speedVal" class="mono text-cyan">800 km/h</span>
+                            </div>
+                            <input type="range" id="speedInput" min="300" max="1500" step="50" value="800">
+                        </div>
+                    </div>
+                    <div class="popover-footer">
+                        <button id="resetThresholdsBtn" class="btn btn-xs btn-ghost">Reset</button>
+                        <button id="applyThresholdsBtn" class="btn btn-xs btn-primary">Apply Sensitivity</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ingestion & Action Triggers -->
+            <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+            <button id="uploadCsvBtn" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Ingest CSV
+            </button>
+            <button id="generateSampleBtn" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Mock Telemetry
+            </button>
+            <button id="exportCsvBtn" class="btn btn-secondary" title="Export Flagged Threat Telemetry">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Command Workspace -->
+    <main class="siem-viewport">
+        <!-- CALM STAGED INITIALIZATION STATE (Shown before logs are loaded) -->
+        <section id="stagedInitCard" class="staged-init-container">
+            <div class="cockpit-init-card">
+                <div class="init-badge">
+                    <span class="status-dot"></span>
+                    <span>Ready for telemetry ingestion</span>
+                </div>
+                <h2 class="init-title">SIEM Command Operations Center</h2>
+                <p class="init-desc">
+                    Correlate physical geodesic velocity with zero-variance guarded statistical payload models to pinpoint credential hijacking and data exfiltration.
+                </p>
+
+                <div class="cockpit-action-box">
+                    <button id="loadDemoScenarioBtn" class="btn btn-primary cockpit-primary-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Initialize Enterprise Threat Demo</span>
+                    </button>
+                    
+                    <div id="onboardingDropzone" class="cockpit-dropzone" role="button" tabindex="0" aria-label="Drop corporate access CSV logs here">
+                        <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span class="dropzone-label">or drag &amp; drop corporate access CSV logs here</span>
+                        <span class="dropzone-sub">Accepts .csv with User ID, Timestamp, IP, Lat, Lon, Payload</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVE COMMAND WORKSPACE (Revealed once telemetry is loaded) -->
+        <div id="liveConsoleContent" style="display: none;" class="live-console-wrapper">
+            <!-- HAIRLINE TELEMETRY TICKER RIBBON -->
+            <div class="telemetry-ticker-ribbon">
+                <div class="ribbon-cluster">
+                    <span class="ribbon-label">Region</span>
+                    <span class="ribbon-val mono">US-West (Silicon Valley)</span>
+                </div>
+                <span class="ribbon-sep"></span>
+                <div class="ribbon-cluster">
+                    <span class="ribbon-label">Ingestion</span>
+                    <span class="ribbon-val mono" id="ribbonEps">42.4 EPS</span>
+                </div>
+                <span class="ribbon-sep"></span>
+                <div class="ribbon-cluster">
+                    <span class="ribbon-label">Radar tracks</span>
+                    <span class="ribbon-val mono" id="ribbonRadarTracks">3 active</span>
+                </div>
+                <span class="ribbon-sep"></span>
+                <div class="ribbon-cluster">
+                    <span class="ribbon-label">Peak exfiltration</span>
+                    <span class="ribbon-val mono" id="ribbonPeakZ">Z: +18.51 (810.6 MB)</span>
+                </div>
+                <span class="ribbon-sep"></span>
+                <div class="ribbon-cluster">
+                    <span class="ribbon-label">Guard cluster</span>
+                    <span class="ribbon-val mono text-blip-green"><span class="blip-dot blip-green"></span> Active surveillance</span>
+                </div>
+            </div>
+
+            <!-- CONSOLE SUB-NAVIGATION TABS (2-Tab Clutter-Free Architecture) -->
+            <div class="console-subnav-bar">
+                <button class="console-tab-btn active" id="tabBtnRadar" data-tab="consolePaneRadar">
+                    <svg class="subnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/><polygon points="12 12 19 5 19 12"/></svg>
+                    <span>Velocity Radar &amp; Threat Overview</span>
+                </button>
+                <button class="console-tab-btn" id="tabBtnTelemetry" data-tab="consolePaneTelemetry">
+                    <svg class="subnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                    <span>Telemetry &amp; Forensics</span>
+                    <span id="tabTelemetryCountBadge" class="subnav-badge">0</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: RADAR & THREAT OVERVIEW -->
+            <div id="consolePaneRadar" class="console-tab-pane active">
+                <!-- 1. Full-Scale Geolocation Velocity Radar Map -->
+                <div class="command-card map-panel" style="height: 440px;">
+                    <div class="card-header-bar">
+                        <div class="header-title-flex">
+                            <svg class="section-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                            <h3>Geolocation velocity radar</h3>
+                        </div>
+                        <div class="header-tags-flex">
+                            <span id="mapArcCountBadge" class="pill-badge pill-muted">0 arcs tracked</span>
+                        </div>
+                    </div>
+                    <div class="map-render-container">
+                        <div id="travelMap"></div>
+                        <div class="map-live-overlay">
+                            <div class="legend-chip"><span class="blip-dot blip-crimson"></span> &gt; 2,000 km/h breach</div>
+                            <div class="legend-chip"><span class="blip-dot blip-amber"></span> Flight bound (&gt; 800 km/h)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Horizontal 4-Card KPI Overview -->
+                <div class="micro-kpi-grid-horizontal">
+                    <div class="kpi-metric-card">
+                        <span class="micro-label">Ingested logs</span>
+                        <span id="kpiTotalEvents" class="micro-value mono">0</span>
+                    </div>
+                    <div class="kpi-metric-card border-accent-crimson">
+                        <span class="micro-label">Threats identified</span>
+                        <div class="micro-val-group">
+                            <span id="kpiThreatsFlagged" class="micro-value mono text-primary">0</span>
+                            <span id="kpiCriticalBadge" class="pill-badge pill-crimson">0 crit</span>
+                        </div>
+                    </div>
+                    <div class="kpi-metric-card">
+                        <span class="micro-label">Velocity anomalies</span>
+                        <span id="kpiTravelAlerts" class="micro-value mono text-primary">0</span>
+                    </div>
+                    <div class="kpi-metric-card">
+                        <span class="micro-label">Peak exfiltration</span>
+                        <div class="micro-val-group">
+                            <span id="kpiPeakPayload" class="micro-value mono">0 MB</span>
+                            <span id="kpiMaxZScore" class="text-xs text-muted mono">Z: +0.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Lower Split: Critical Incident Queue + Severity Breakdown -->
+                <div class="radar-lower-split">
+                    <!-- Left: Critical Incident Queue -->
+                    <div class="command-card priority-queue-card">
+                        <div class="card-header-bar">
+                            <div class="header-title-flex">
+                                <svg class="section-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                <h3>Critical incident queue</h3>
+                            </div>
+                            <span class="text-xs text-muted">Click to inspect in Forensics</span>
+                        </div>
+                        <div id="priorityAlertStream" class="stream-scroll-list">
+                            <div class="stream-empty text-muted">Awaiting log ingestion...</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Severity Ratio & Engine Status -->
+                    <div class="incident-summary-card">
+                        <div class="card-header-bar" style="padding: 0; background: transparent; border: none;">
+                            <div class="header-title-flex">
+                                <h3>Severity ratio &amp; telemetry status</h3>
+                            </div>
+                            <button id="openAnalyticsBtn" class="btn btn-xs btn-ghost text-primary" title="Open Deep Behavioral Charts">
+                                <svg class="btn-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                                <span>Deep analytics</span>
+                                <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Minimalist Severity Meter -->
+                        <div class="severity-meter-section" style="padding: 0; border: none;">
+                            <div class="meter-labels">
+                                <span class="text-xs text-muted">Incident distribution</span>
+                                <div class="meter-legend-inline">
+                                    <span><span class="blip-dot blip-crimson"></span> <span id="sevCountCritical">0</span></span>
+                                    <span><span class="blip-dot blip-amber"></span> <span id="sevCountHigh">0</span></span>
+                                    <span><span class="blip-dot blip-amber-light"></span> <span id="sevCountMedium">0</span></span>
+                                    <span class="text-muted"><span class="blip-dot" style="background:#555;"></span> <span id="sevCountBenign">0</span></span>
+                                </div>
+                            </div>
+                            <div class="meter-track">
+                                <div id="barCritical" class="meter-bar fill-crimson" style="width: 0%"></div>
+                                <div id="barHigh" class="meter-bar fill-amber" style="width: 0%"></div>
+                                <div id="barMedium" class="meter-bar fill-amber-light" style="width: 0%"></div>
+                                <div id="barBenign" class="meter-bar fill-muted" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Engine Status Indicators -->
+                        <div class="engine-status-block">
+                            <div class="engine-status-row">
+                                <span class="text-muted">Detection Engines:</span>
+                                <span class="text-primary">Dual (Physical + Statistical)</span>
+                            </div>
+                            <div class="engine-status-row">
+                                <span class="text-muted">Dynamic Sensitivity:</span>
+                                <span class="text-primary">Z &ge; 2.0 | V &ge; 800 km/h</span>
+                            </div>
+                            <div class="engine-status-row">
+                                <span class="text-muted">Surveillance State:</span>
+                                <span class="text-primary"><span class="blip-dot blip-green"></span> Nominal Ingestion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: TELEMETRY DATA GRID & FORENSIC INSPECTOR -->
+            <div id="consolePaneTelemetry" class="console-tab-pane">
+                <!-- 1. Full-Width SIEM Telemetry Data Grid -->
+                <div class="command-card grid-card grid-card-full">
+                    <div class="table-action-toolbar">
+                        <div class="toolbar-left">
+                            <div class="severity-chips" id="severityFilterChips">
+                                <button class="chip active" data-filter="all">All logs (<span id="chipCountAll">0</span>)</button>
+                                <button class="chip" data-filter="CRITICAL">Critical (<span id="chipCountCrit">0</span>)</button>
+                                <button class="chip" data-filter="HIGH">High (<span id="chipCountHigh">0</span>)</button>
+                                <button class="chip" data-filter="MEDIUM">Medium (<span id="chipCountMed">0</span>)</button>
+                                <button class="chip" data-filter="BENIGN">Benign</button>
+                            </div>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="table-search-wrapper">
+                                <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" id="threatSearchInput" placeholder="Filter by User ID, IP, or reason..." autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="siem-table-container">
+                        <table class="siem-table" id="threatLogsTable">
+                            <thead>
+                                <tr>
+                                    <th class="sortable-th" data-sort="timestamp" title="Click to sort by Time">Time (UTC) <span class="sort-icon" id="sortIconTime">↕</span></th>
+                                    <th class="sortable-th" data-sort="user" title="Click to sort by Identity">Identity <span class="sort-icon" id="sortIconUser">↕</span></th>
+                                    <th class="sortable-th" data-sort="severity" title="Click to sort by Severity">Severity <span class="sort-icon" id="sortIconSeverity">↕</span></th>
+                                    <th>Incident vector</th>
+                                    <th>Endpoint IP</th>
+                                    <th class="sortable-th" data-sort="payload" title="Click to sort by Payload size">Payload <span class="sort-icon" id="sortIconPayload">↕</span></th>
+                                    <th>Z-score</th>
+                                    <th class="sortable-th" data-sort="velocity" title="Click to sort by Velocity">Velocity <span class="sort-icon" id="sortIconVelocity">↕</span></th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="threatTableBody">
+                                <tr>
+                                    <td colspan="9" class="text-center py-8 text-muted">Awaiting telemetry ingestion. Click "Mock Telemetry" or "Ingest CSV".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Keyboard Navigation Ergonomic HUD -->
+                    <div class="hotkey-hud-bar">
+                        <span class="hud-item"><kbd class="hud-key">↑</kbd><kbd class="hud-key">↓</kbd> Focus row</span>
+                        <span class="hud-sep"></span>
+                        <span class="hud-item"><kbd class="hud-key">Space</kbd> Inspect payload</span>
+                        <span class="hud-sep"></span>
+                        <span class="hud-item"><kbd class="hud-key">↵ Enter</kbd> Open Dossier</span>
+                        <span class="hud-sep"></span>
+                        <span class="hud-item"><kbd class="hud-key">Esc</kbd> Dismiss</span>
+                    </div>
+                </div>
+
+                <!-- 2. Full-Width Forensic Payload & Hex Inspector -->
+                <div class="command-card inspector-card inspector-card-full">
+                    <div class="card-header-bar">
+                        <div class="header-title-flex">
+                            <svg class="section-icon text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            <h3>Forensic payload inspector</h3>
+                        </div>
+                        <div class="header-tags-flex inspector-controls-header">
+                            <div class="inspector-toggle-group">
+                                <button id="inspectorModeHex" class="inspector-tab-btn active" type="button">Raw Hex</button>
+                                <button id="inspectorModeJson" class="inspector-tab-btn" type="button">Decoded JSON</button>
+                            </div>
+                            <button id="copyInspectorBtn" class="btn btn-xs btn-ghost text-muted" title="Copy payload to clipboard">
+                                <svg class="btn-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                            <span id="inspectorEventIdBadge" class="pill-badge pill-muted">Live sync</span>
+                        </div>
+                    </div>
+                    <div class="inspector-split-layout">
+                        <div class="inspector-summary-box">
+                            <div class="inspector-meta-row">
+                                <span class="inspector-key">Target identity:</span>
+                                <span id="inspectorUserId" class="inspector-val mono text-primary">Select an incident row</span>
+                            </div>
+                            <div class="inspector-meta-row">
+                                <span class="inspector-key">Severity vector:</span>
+                                <span id="inspectorSeverity" class="inspector-val mono">--</span>
+                            </div>
+                            <div class="inspector-meta-row">
+                                <span class="inspector-key">Detected vector:</span>
+                                <span id="inspectorReason" class="inspector-val">Click any row in the SIEM table to inspect telemetry stream</span>
+                            </div>
+                            <div class="inspector-meta-row">
+                                <span class="inspector-key">Geodesic velocity:</span>
+                                <span id="inspectorGeoDelta" class="inspector-val mono">--</span>
+                            </div>
+
+                            <div class="inspector-actions mt-3">
+                                <button id="inspectorAiBtn" class="btn btn-secondary w-full" disabled>
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>Generate executive briefing</span>
+                                    <svg class="ui-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dual Mode Payload Containers -->
+                        <div class="inspector-payload-viewport">
+                            <!-- Mode 1: Raw Byte Offset Hex Stream -->
+                            <div id="inspectorHexWrapper" class="hex-dump-wrapper">
+                                <div class="hex-dump-header">
+                                    <span>Offset</span>
+                                    <span>Raw byte hex dump</span>
+                                    <span>ASCII recovery</span>
+                                </div>
+                                <pre id="inspectorHexDump" class="hex-dump-stream">
+00000000  7b 22 73 74 61 74 75 73  22 3a 22 77 61 69 74 69  |{"status":"waiti|
+00000010  6e 67 22 2c 22 69 6e 73  70 65 63 74 6f 72 22 3a  |ng","inspector":|
+00000020  22 73 74 61 6e 64 62 79  22 2c 22 65 76 65 6e 74  |"standby","event|
+00000030  5f 69 64 22 3a 22 6e 6f  6e 65 22 7d 0a 00 00 00  |_id":"none"}....|</pre>
+                            </div>
+
+                            <!-- Mode 2: Decoded JSON View -->
+                            <div id="inspectorJsonWrapper" class="json-dump-wrapper" style="display: none;">
+                                <pre id="inspectorJsonView" class="json-dump-stream"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Slide-over SOC Analyst Dossier (Investigation Drawer) -->
+    <div id="drawerOverlay" class="drawer-backdrop"></div>
+    <aside id="aiDrawer" class="soc-dossier-drawer">
+        <div class="dossier-header">
+            <div class="dossier-title-group">
+                <svg class="dossier-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                <h3>SOC analyst dossier</h3>
+            </div>
+            <button id="closeDrawerBtn" class="close-btn" aria-label="Close Dossier">&times;</button>
+        </div>
+
+        <div class="dossier-body">
+            <!-- Telemetry Evidence Panel -->
+            <div class="dossier-section">
+                <div class="section-title">Forensic telemetry</div>
+                <div class="forensic-grid">
+                    <div class="forensic-cell">
+                        <span class="cell-label">Identity</span>
+                        <span id="drawerUserId" class="cell-val mono text-primary">--</span>
+                    </div>
+                    <div class="forensic-cell">
+                        <span class="cell-label">Severity</span>
+                        <span id="drawerSeverityBadge" class="pill-badge pill-muted">--</span>
+                    </div>
+                    <div class="forensic-cell">
+                        <span class="cell-label">Timestamp</span>
+                        <span id="drawerTimestamp" class="cell-val mono text-xs">--</span>
+                    </div>
+                    <div class="forensic-cell">
+                        <span class="cell-label">Ingress IP</span>
+                        <span id="drawerIp" class="cell-val mono text-xs">--</span>
+                    </div>
+                    <div class="forensic-cell">
+                        <span class="cell-label">Geodesic velocity</span>
+                        <span id="drawerSpeed" class="cell-val mono">--</span>
+                    </div>
+                    <div class="forensic-cell">
+                        <span class="cell-label">Payload egress</span>
+                        <span id="drawerPayload" class="cell-val mono">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Deterministic Briefing + On-Demand Gemini AI Enrichment -->
+            <div class="dossier-section briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-tag">
+                        <span>Executive incident briefing</span>
+                        <span class="pill-badge pill-muted" style="margin-left: 0.5rem; font-size: 0.62rem;">Instant · Heuristic</span>
+                    </div>
+                    <div class="briefing-actions-group">
+                        <button id="enrichAiBtn" class="btn btn-xs btn-primary">
+                            <svg class="btn-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            Enrich with Gemini AI
+                        </button>
+                        <button id="copyBriefBtn" class="btn btn-xs btn-ghost text-muted" title="Copy briefing text">
+                            <svg class="btn-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+                <div id="drawerAiBrief" class="briefing-content">
+                    <!-- Populated instantly in <10ms with deterministic forensic brief -->
+                </div>
+
+                <!-- Complementary On-Demand Gemini Enrichment Section -->
+                <div id="drawerEnrichmentContainer" class="dossier-enrichment-card" style="display: none;">
+                    <div class="enrichment-header">
+                        <div class="enrichment-title">
+                            <svg class="section-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>Gemini 2.5 Flash Threat Assessment &amp; Containment</span>
+                        </div>
+                        <span id="enrichmentStatusBadge" class="pill-badge pill-muted">Enriched</span>
+                    </div>
+                    <div id="drawerEnrichmentText" class="enrichment-body">
+                        <!-- Gemini assessment content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Containment Playbook -->
+            <div class="dossier-section">
+                <div class="section-title">Containment playbook</div>
+                <div class="containment-actions">
+                    <label class="action-item">
+                        <input type="checkbox" id="actionRevoke" checked>
+                        <span>Revoke active OAuth & JWT session tokens</span>
+                    </label>
+                    <label class="action-item">
+                        <input type="checkbox" id="actionMfa" checked>
+                        <span>Enforce immediate step-up FIDO2 / MFA challenge</span>
+                    </label>
+                    <label class="action-item">
+                        <input type="checkbox" id="actionWaf">
+                        <span>Quarantine ingress IP on Perimeter WAF</span>
+                    </label>
+                    <label class="action-item">
+                        <input type="checkbox" id="actionSnapshot">
+                        <span>Trigger endpoint forensic disk snapshot</span>
+                    </label>
+                </div>
+                <button id="executeContainmentBtn" class="btn btn-sm btn-primary w-full mt-3">
+                    Execute containment actions
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Deep Behavioral Analytics Modal Overlay -->
+    <div id="analyticsModalOverlay" class="modal-backdrop"></div>
+    <div id="analyticsModal" class="analytics-modal">
+        <div class="modal-header">
+            <div class="header-title-flex">
+                <svg class="section-icon text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <h3>Deep behavioral analytics</h3>
+            </div>
+            <button id="closeAnalyticsBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body-charts">
+            <div class="analytics-chart-box">
+                <div class="chart-box-title">Payload volume vs access hour (scatter analysis)</div>
+                <div class="chart-wrapper">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+            <div class="analytics-chart-box">
+                <div class="chart-box-title">24-hour diurnal exfiltration &amp; threat incidence</div>
+                <div class="chart-wrapper">
+                    <canvas id="hourlyChart"></canvas>
+                </div>
+            </div>
+            <div class="analytics-chart-box span-2">
+                <div class="chart-box-title">Identity risk &amp; anomaly volume matrix</div>
+                <div class="chart-wrapper">
+                    <canvas id="userRiskChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-shelf"></div>
+
+    <!-- Leaflet & Chart.js Vendor Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <!-- SIEM Controller -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
